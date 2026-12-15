@@ -1,4 +1,4 @@
-name: Build GREENTORQ APK
+name: Build GREENTORQ F APK
 
 on:
   push:
@@ -22,16 +22,16 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Build APK
-        working-directory: greentorq
+        working-directory: greentorq-father
         run: gradle assembleDebug --stacktrace --no-daemon
       - name: Rename APK
-        run: cp greentorq/app/build/outputs/apk/debug/app-debug.apk GREENTORQ-build-${{ github.run_number }}.apk
+        run: cp greentorq-father/app/build/outputs/apk/debug/app-debug.apk GREENTORQ-F-build-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: GREENTORQ-APK
-          path: GREENTORQ-build-${{ github.run_number }}.apk
+          name: GREENTORQ-F-APK
+          path: GREENTORQ-F-build-${{ github.run_number }}.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: GREENTORQ build ${{ github.run_number }}
-          files: GREENTORQ-build-${{ github.run_number }}.apk
+          name: GREENTORQ F build ${{ github.run_number }}
+          files: GREENTORQ-F-build-${{ github.run_number }}.apk
